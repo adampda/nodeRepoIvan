@@ -22,7 +22,7 @@ jobs:
       - name: Descaragar Node
         uses: actions/setup-node@v4
         with:
-          node-verion-file: .nvmrc
+          node-version-file: .nvmrc
           cache: npm
       - name: Instalar dependencias
         run: npm ci
