@@ -64,7 +64,7 @@ jobs:
       - name: Instalar dependencias
         run: npm ci
       - name: Construir y arrancar sistema
-        env: 
+        env:
           GIT_SHA: ${{ github.sha }}
         run: docker compose up -d --build
       - name: Version correcta
@@ -83,5 +83,4 @@ jobs:
         run: docker compose logs
       - name: Apagar y borrar
         if: always()
-        run: docker compose down -v 
-
+        run: docker compose down -v
