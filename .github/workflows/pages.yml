@@ -1,7 +1,7 @@
 name: Documentation Pages
 
 on:
-  push: 
+  push:
     branches: [main]
   workflow_dispatch:
 
@@ -25,11 +25,11 @@ jobs:
           node-verion-file: .nvmrc
           cache: npm
       - name: Instalar dependencias
-        uses: npm ci
+        run: npm ci
       - name: Validar Especificacion
-        uses: npm run openapi:lint
+        run: npm run openapi:lint
       - name: Generar Documentacion
-        uses: npm run docs:build
+        run: npm run docs:build
       - name: Montar Carpeta
         run: |
           mkdir -p site/docs
@@ -52,5 +52,3 @@ jobs:
       - name: Deploy a GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
-  
-        
