@@ -68,11 +68,7 @@ jobs:
           GIT_SHA: ${{ github.sha }}
         run: docker compose up -d --build
       - name: Version correcta
-        run: |
-          node scripts/wait-for-version.js
-          http://localhost:3000 
-          ${{ github.sha }}
-          90
+        run: node scripts/wait-for-version.js http://localhost:3000 ${{ github.sha }} 90
       - name: Ejecutar los e2e
         env:
           BASE_URL: http://localhost:3000
