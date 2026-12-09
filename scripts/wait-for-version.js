@@ -7,7 +7,7 @@ const deadline = Date.now() + Number(seconds) * 1000;
 (async () => {
   while (Date.now() < deadline) {
     try {
-      const response = await fetch(url.replace(/\/$/, '') + '/version');
+      const  response = await fetch(url.replace(/\/$/, '') + '/version');
       if (response.ok && (await response.json()).sha === sha) return;
     } catch {
       // Nothing to do
